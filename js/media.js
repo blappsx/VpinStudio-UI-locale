@@ -17,12 +17,14 @@ export async function ensureWheelForGame(gameId) {
     let entry = wheelArr.find(m => String(m?.mimeType || '').toLowerCase() === 'image/png');
     if (!entry) entry = wheelArr[0];
 
-    const url = apiUrl(`/media/${encodeURIComponent(gameId)}/Wheel/`);
-    const namedUrl = entry?.name
-      ? apiUrl(`/media/${encodeURIComponent(gameId)}/Wheel/${encodeURIComponent(entry.name)}`)
-      : null;
+	const namedUrl = entry?.name
+	  ? apiUrl(`/media/${encodeURIComponent(gameId)}/Wheel/${encodeURIComponent(entry.name)}`)
+	  : null;
 
-    const info = { url, namedUrl, entry, media: root.media };
+	// VPinStudio 5.0 : plus de slash final
+	const url = apiUrl(`/media/${encodeURIComponent(gameId)}/Wheel`);
+
+	const info = { url, namedUrl, entry, media: root.media };
     state.wheelCache.set(key, info);
     return info;
   } catch {

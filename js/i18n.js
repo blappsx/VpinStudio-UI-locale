@@ -18,6 +18,16 @@ export const messages = {
     // Buttons in table
     playEmu: "Play / Emulator",
     playFrontend: "Play / Frontend",
+    dofTest: "Test DOF",
+    dofLoading: "Loading DOF outputs…",
+    dofDuration: "Test duration (ms)",
+    dofEmpty: "No DOF outputs found for this table.",
+    dofUnmapped: "No DOF mapping for this table. Detected script events:",
+    dofAlso: "Also triggers",
+    dofRun: "Test",
+    dofRunning: "Testing…",
+    dofDone: "Test completed",
+    dofError: "DOF error",
     // Hooks / system
     mute: "Mute",
     unmute: "Unmute",
@@ -56,7 +66,9 @@ export const messages = {
 	activeGameGeneric: "🎮 Active: —",
 	activeGameWithName: "🎮 Active: {name}",
 	activeGameNone: "🎮 Active: none",
-	lastGameWithName: "🎮 Last: {name}"
+	lastGameWithName: "🎮 Last: {name}",
+	viewList: "List",
+	viewGrid: "Thumbnails"
   },
   fr: {
     title: "Gestion des Tables VpinStudio",
@@ -76,6 +88,16 @@ export const messages = {
     // Boutons de ligne
     playEmu: "Jouer / Emulateur",
     playFrontend: "Jouer / Frontend",
+    dofTest: "Tester DOF",
+    dofLoading: "Chargement des sorties DOF…",
+    dofDuration: "Durée du test (ms)",
+    dofEmpty: "Aucune sortie DOF trouvée pour cette table.",
+    dofUnmapped: "Aucune configuration DOF pour cette table. Événements détectés dans le script :",
+    dofAlso: "Déclenche aussi",
+    dofRun: "Tester",
+    dofRunning: "Test en cours…",
+    dofDone: "Test terminé",
+    dofError: "Erreur DOF",
     // Hooks / système
     mute: "Muet",
     unmute: "Son",
@@ -114,7 +136,9 @@ export const messages = {
 	activeGameGeneric: "🎮 Actif : —",
 	activeGameWithName: "🎮 Actif : {name}",
 	activeGameNone: "🎮 Actif : aucune",
-	lastGameWithName: "🎮 Dernière : {name}"
+	lastGameWithName: "🎮 Dernière : {name}",
+	viewList: "Liste",
+  viewGrid: "Miniatures"
   }
 };
 

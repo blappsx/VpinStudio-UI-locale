@@ -7,20 +7,28 @@ import { getHighscores } from './api.js';
 import { putPlayGame } from './api.js';
 
 
+let modalVersion = 0;
+
 export function openModal() {
   const { modal } = state.dom;
+  const version = ++modalVersion;
   modal.classList.add('open');
   modal.setAttribute('aria-hidden','false');
-  requestAnimationFrame(()=> modal.classList.add('visible'));
+  const isCurrent = () => modalVersion === version;
+  requestAnimationFrame(() => { if (isCurrent()) modal.classList.add('visible'); });
+  return isCurrent;
 }
 export function closeModal() {
   const { modal, modalBody } = state.dom;
+  const version = ++modalVersion;
   modal.classList.remove('visible');
   modal.setAttribute('aria-hidden','true');
   const onEnd = (e) => {
     if (!e || e.target.classList.contains('modal-card')) {
-      modal.classList.remove('open');
-      modalBody.innerHTML='';
+      if (modalVersion === version) {
+        modal.classList.remove('open');
+        modalBody.innerHTML='';
+      }
       modal.removeEventListener('transitionend', onEnd);
     }
   };
@@ -29,12 +37,12 @@ export function closeModal() {
 
 export async function openDetails(gameId){
   const { modalTitle, modalBody } = state.dom;
+  const isCurrent = openModal();
   try {
     modalTitle.textContent = t('techSheet');
     modalBody.innerHTML = `<div class="kmuted">Loading…</div>`;
-    openModal();
-
     const d = await getTableDetails(gameId);
+    if (!isCurrent()) return;
     const fmtDate = ms => ms ? new Date(ms).toLocaleString() : '—';
     const listChips = (arr) => Array.isArray(arr)&&arr.length
       ? `<div class="kchips">${arr.map(x=>`<span class="kchip">${esc(x)}</span>`).join('')}</div>` : '—';
@@ -50,6 +58,7 @@ export async function openDetails(gameId){
     if (wheelImg) {
       wheelImg.src = ''; wheelImg.style.display='none';
       ensureWheelForGame(gameId).then(info=>{
+        if (!isCurrent()) return;
         if (info && info.url) {
           wheelImg.src = info.url; wheelImg.style.display='block';
           if (modalCard) modalCard.style.setProperty('--modal-bg', `url("${info.url}")`);
@@ -97,6 +106,7 @@ export async function openDetails(gameId){
 	// ===== Highscores =====
 	try {
 	  const scores = await getHighscores(gameId);
+	  if (!isCurrent()) return;
 	  if (scores?.raw) {
 		const hsSection = document.createElement('div');
 		hsSection.className = 'hs-section';
@@ -145,6 +155,7 @@ export async function openDetails(gameId){
 	};
 
   } catch(err){
+    if (!isCurrent()) return;
     modalBody.innerHTML = `<div class="err">Error: ${esc(err.message||err)}</div>`;
   }
 }

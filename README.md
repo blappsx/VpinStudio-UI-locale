@@ -1,13 +1,15 @@
 # 🕹️ VPinStudio Local UI
 
 A modern and responsive **web interface** designed to interact with the [VPin Studio](https://github.com/syd711/vpin-studio) API.  
-It provides a clean and efficient way to **browse, launch, and manage Visual Pinball tables** directly from your browser.
+It provides a clean and efficient way to **browse and launch Visual Pinball tables and test their DirectOutput Framework (DOF) outputs** directly from your browser.
 
 ---
 
 ## 🚀 Features
 - Retrieve and display all available **emulators** and **tables** from the VPinStudio API  
 - Launch games directly through **Emulator (PUT)** or **Frontend (GET)** modes  
+- Test each table’s mapped **DOF outputs** with an adjustable pulse duration and see which other outputs share the same event
+- Switch between **list and wheel-grid views**
 - Display detailed **technical sheets** for each table (name, version, manufacturer, ROM, authors, etc.)  
 - Load and display **Wheel images** as background and media thumbnails  
 - Real-time **search, sorting, and counters**  
@@ -34,7 +36,8 @@ It provides a clean and efficient way to **browse, launch, and manage Visual Pin
 | `main.js` | Entry point, initialization, and event coordination |
 | `api.js` | Handles REST API requests |
 | `table.js` | Table rendering, sorting, filtering |
-| `modal.js` | Technical sheet modal logic |
+| `modal.js` | Shared modal and table details |
+| `dof.js` | Per-table DOF outputs and test controls |
 | `hooks.js` | Dynamic hook buttons and mute/unmute actions |
 | `header.js` | Avatar and system information loading |
 | `frontend.js` | Dynamic Restart button label |
@@ -49,6 +52,19 @@ It provides a clean and efficient way to **browse, launch, and manage Visual Pin
 3. Click **Refresh** to load emulators and tables.  
 4. (optional) To add custom **Hooks**, place your `.bat` files in the folder:  `VPin-Studio\resources\hooks` on the VPin-Studio cab server.  
 5. Interact directly with your VPin Studio setup!  
+
+---
+
+## ⚡ DOF Tester
+
+In the table list, select **Test DOF** beside the two launch buttons. The dialog lists the outputs, their event codes, and any other outputs triggered by the same event. Set the test duration (200 ms by default) and select **Test** beside an output.
+
+The cabinet needs a VPin Studio Server that exposes the DOF Tester API, such as 6.0.1, with DirectOutput installed and configured. Stop any running game before testing. If a table has no DOF mapping, the dialog can display events found in its script.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/v1/doftester/toys/{gameId}` | List outputs for a table |
+| POST | `/api/v1/doftester/test/{gameId}` | Test an output using `toyName` and `durationMs` |
 
 ---
 

@@ -4,6 +4,16 @@ import { fetchBLOB } from './utils.js'; // en haut si pas encore importé
 
 const base = () => state.prefs.base;
 
+export const getDofToys = (gameId) =>
+  fetchJSON(api(base(), `/doftester/toys/${encodeURIComponent(gameId)}`));
+
+export const testDofToy = (gameId, toyName, durationMs) =>
+  fetchJSON(api(base(), `/doftester/test/${encodeURIComponent(gameId)}`), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ toyName, durationMs })
+  });
+
 export const getEmulators = () => fetchJSON(api(base(), '/emulators'));
 export const getGamesKnowns = (emuId) => fetchJSON(api(base(), `/games/knowns/${encodeURIComponent(emuId)}`));
 // PUT /games/play/:id  — lance une table, avec options facultatives
